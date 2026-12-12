@@ -26,11 +26,40 @@
       font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: linear-gradient(135deg, #f0f9ff 0%, #fff1f2 100%);
       color: var(--text-dark);
       line-height: 1.4;
       font-size: 13.5px;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Motion Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.985);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     /* Navigation Header */
@@ -158,7 +187,7 @@
       border-radius: 14px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.04);
       border: 1px solid rgba(2, 132, 199, 0.15);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .feature-card:hover {
@@ -343,7 +372,7 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <div class="hero-content">
+    <div class="hero-content reveal is-visible">
       <h1>မြန်ဆန် စိတ်ချ ယုံကြည်ရတဲ့ <br><span class="text-easy">EASY</span><span class="text-go">GO</span> Delivery Service</h1>
       <p>အွန်လိုင်းရှော့ပ်များနှင့် လူကြီးမင်းတို့၏ ပါဆယ်ပစ္စည်းများကို တာဝန်ယူမှု အပြည့်ဖြင့် အိမ်တိုင်ရာရောက် ပို့ဆောင်ပေးနေပါသည်။</p>
       
@@ -368,7 +397,7 @@
   <section class="features" id="features">
     <div class="grid-3">
       
-      <div class="feature-card">
+      <div class="feature-card reveal">
         <div class="feature-icon">
           <i class="fa-solid fa-city"></i>
         </div>
@@ -376,7 +405,7 @@
         <p>ရန်ကုန်၊ မန္တလေး နှင့် နေပြည်တော် မြို့ကြီးများအတွင်း အိမ်တိုင်ရာရောက် တိကျစွာ ပို့ဆောင်ပေးခြင်း။</p>
       </div>
 
-      <div class="feature-card">
+      <div class="feature-card reveal">
         <div class="feature-icon">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
@@ -384,7 +413,7 @@
         <p>လူကြီးမင်းတို့၏ ပစ္စည်းများကို စနစ်တကျ မပျက်စီးစေဘဲ တာဝန်ယူ ပို့ဆောင်ပေးပါသည်။</p>
       </div>
 
-      <div class="feature-card">
+      <div class="feature-card reveal">
         <div class="feature-icon">
           <i class="fa-solid fa-hand-holding-dollar"></i>
         </div>
@@ -397,25 +426,25 @@
 
   <!-- Price List & Terms Section -->
   <section class="pricelist-section" id="pricelist">
-    <div class="section-title">
+    <div class="section-title reveal">
       <h2>မြို့နယ်အလိုက် Price List နှုန်းထားများ</h2>
       <p>ပို့ဆောင်ခ နှုန်းထားများနှင့် ဝန်ဆောင်မှုရရှိနိုင်သော မြို့နယ်များ</p>
     </div>
 
     <!-- 1st Image: Price List -->
-    <div class="pricelist-card">
+    <div class="pricelist-card reveal">
       <div class="pricelist-img-container">
         <img src="1000225291.png" alt="Easy Go Delivery Price List">
       </div>
     </div>
 
-    <div class="section-title" style="margin-top: 2rem;">
+    <div class="section-title reveal" style="margin-top: 2rem;">
       <h2>ဝန်ဆောင်မှု နှင့် သတ်မှတ်ချက်များ</h2>
       <p>လူကြီးမင်းတို့ သိရှိထားရမည့် Delivery စည်းကမ်းချက်များနှင့် အချက်အလက်များ</p>
     </div>
 
     <!-- 2nd Image: Terms & Conditions -->
-    <div class="pricelist-card">
+    <div class="pricelist-card reveal">
       <div class="pricelist-img-container">
         <img src="9_20261106_155146_0002.png" alt="Easy Go Delivery Terms and Conditions">
       </div>
@@ -424,7 +453,7 @@
 
   <!-- Contact Section (Phone, Facebook) -->
   <section class="contact-section" id="contact">
-    <div class="contact-card">
+    <div class="contact-card reveal">
       <h2>ပါဆယ် ပို့ဆောင်ရန် ဆက်သွယ်လိုက်ပါ</h2>
       <p>Easy Go Delivery Service မှ အစဉ်အမြဲ အသင့်ရှိနေပါသည်။</p>
 
@@ -444,6 +473,37 @@
   <footer>
     <p>&copy; 2026 Easy Go Delivery Service. All rights reserved.</p>
   </footer>
+
+  <script>
+    (function () {
+      const elements = document.querySelectorAll('.reveal');
+      if (!elements.length) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else if (entry.boundingClientRect.top > 0) {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        },
+        {
+          threshold: 0.02,
+          rootMargin: '0px 0px -10px 0px'
+        }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    })();
+  </script>
 
 </body>
 </html>
