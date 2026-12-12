@@ -136,9 +136,9 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.03);
     }
 
-    /* Features Grid - Responsive for Phone & Laptop */
+    /* Features Grid */
     .features {
-      max-width: 1050px;
+      max-width: 950px;
       margin: -1.2rem auto 2rem;
       padding: 0 1rem;
       position: relative;
@@ -147,20 +147,8 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(1, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
-    }
-
-    @media (min-width: 640px) {
-      .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
 
     .feature-card {
@@ -205,7 +193,7 @@
 
     /* Price List & Terms Section */
     .pricelist-section {
-      max-width: 950px;
+      max-width: 850px;
       margin: 2.5rem auto;
       padding: 0 1rem;
     }
@@ -247,39 +235,10 @@
     .pricelist-img-container img {
       width: 100%;
       height: auto;
-      max-height: 450px;
+      max-height: 650px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
-    }
-
-    @media (min-width: 1024px) {
-      .pricelist-img-container img {
-        max-height: 750px;
-      }
-    }
-
-    /* Bottom Message Section */
-    .bottom-message-section {
-      max-width: 850px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .bottom-message-card {
-      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
-      border: 2px solid rgba(245, 158, 11, 0.4);
-      border-radius: 16px;
-      padding: 1.5rem;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.1);
-    }
-
-    .bottom-message-card p {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.6;
     }
 
     /* Contact Section */
@@ -397,7 +356,7 @@
 
       <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
         <!-- အပေါ်ဘက် ခလုတ် - Messenger သို့ သွားမည် -->
-        <a href="https://m.me/61596469582893" target="_blank" class="btn-contact-item btn-phone">
+        <a href="https://m.me/61596849998231" target="_blank" class="btn-contact-item btn-phone">
           <i class="fa-brands fa-facebook-messenger"></i> ပါဆယ် အခုပဲအပ်မည်
         </a>
         <a href="#pricelist" style="border: 1.5px solid var(--brand-red); color: var(--brand-red); padding: 0.6rem 1.3rem; border-radius: 50px; text-decoration: none; font-weight: 700; background: white; font-size: 0.85rem;">Price List ကြည့်မည်</a>
@@ -433,22 +392,6 @@
         <p>မြို့နယ်အလိုက် မျှတသော Delivery နှုန်းထားများဖြင့် ဝန်ဆောင်မှုပေးနေပါသည်။</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-        </div>
-        <h3>Web App မှ ပါဆယ်များ ဝင်ကြည့်နိုင်ခြင်း</h3>
-        <p>Online Shop များအနေဖြင့် မိမိတို့အပ်နှံထားသော ပါဆယ်အခြေအနေများကို Web App မှတစ်ဆင့် အလွယ်တကူ ဝင်ရောက်ကြည့်ရှုစစ်ဆေးနိုင်ပါသည်။</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <i class="fa-solid fa-money-bill-transfer"></i>
-        </div>
-        <h3>မြန်ဆန်သော ငွေပေးချေမှု</h3>
-        <p>ငွေပေးချေမှုအနေဖြင့် ဒီနေ့ပို့ ဒီနေ့ည ပို့ပြီးပါဆယ်များအတွက် ငွေရှင်းပေးခြင်းဖြင့် အဆင်ပြေစေပါသည်။</p>
-      </div>
-
     </div>
   </section>
 
@@ -459,10 +402,10 @@
       <p>ပို့ဆောင်ခ နှုန်းထားများနှင့် ဝန်ဆောင်မှုရရှိနိုင်သော မြို့နယ်များ</p>
     </div>
 
-    <!-- 1st Image: Updated Price List -->
+    <!-- 1st Image: Price List (Fixed Name: pricelist.png) -->
     <div class="pricelist-card">
       <div class="pricelist-img-container">
-        <img src="1000224710.png" alt="Easy Go Delivery Price List">
+        <img src="8_20261106_155146_0001.png" alt="Easy Go Delivery Price List">
       </div>
     </div>
 
@@ -471,18 +414,11 @@
       <p>လူကြီးမင်းတို့ သိရှိထားရမည့် Delivery စည်းကမ်းချက်များနှင့် အချက်အလက်များ</p>
     </div>
 
-    <!-- 2nd Image: Terms & Conditions -->
+    <!-- 2nd Image: Terms & Conditions (Fixed Name: terms.png) -->
     <div class="pricelist-card">
       <div class="pricelist-img-container">
         <img src="9_20261106_155146_0002.png" alt="Easy Go Delivery Terms and Conditions">
       </div>
-    </div>
-  </section>
-
-  <!-- Bottom Message Section -->
-  <section class="bottom-message-section">
-    <div class="bottom-message-card">
-      <p>Online Shop များအနေဖြင့် Easy Go နှင့်အမြဲတမ်းလက်တွဲလုပ်ကိုင်နိုင်အောင် ယုံကြည်မှု၊ မြန်ဆန်သောပို့ဆောင်မှုဖြင့် ကောင်းမွန်သောဝန်ဆောင်မှုများအတွက် အမြဲတမ်းကြိုစားလျက်ပါခင်ဗျာ</p>
     </div>
   </section>
 
@@ -497,7 +433,7 @@
         <a href="tel:09758060761" class="btn-contact-item btn-phone">
           <i class="fa-solid fa-phone"></i> ဖုန်းခေါ်ဆိုရန်
         </a>
-        <a href="https://www.facebook.com/share/1CDRXXg1qZ/" target="_blank" class="btn-contact-item btn-facebook">
+        <a href="https://www.facebook.com/share/1A7eS4QFWY/" target="_blank" class="btn-contact-item btn-facebook">
           <i class="fa-brands fa-facebook"></i> Facebook Page
         </a>
       </div>
