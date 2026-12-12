@@ -172,6 +172,50 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(15, 23, 42, 0.04);
     }
 
+    /* Hero Action Buttons */
+    .hero-btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-order {
+      padding: 0.55rem 1.25rem;
+      font-size: 0.84rem;
+      width: auto !important;
+    }
+
+    .btn-liquid-glass {
+      padding: 0.55rem 1.25rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--brand-red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.42) 100%);
+      backdrop-filter: blur(16px) saturate(185%);
+      -webkit-backdrop-filter: blur(16px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(220, 38, 38, 0.12),
+        0 8px 20px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-liquid-glass:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        0 10px 24px rgba(220, 38, 38, 0.16);
+    }
+
     /* Features Grid */
     .features {
       max-width: 950px;
@@ -370,7 +414,7 @@
       .nav-links { display: none; }
       .hero h1 { font-size: 1.45rem; }
       .section-title h2 { font-size: 1.25rem; }
-      .btn-contact-item { width: 100%; justify-content: center; }
+      .contact-btn-group .btn-contact-item { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -404,12 +448,12 @@
         <div class="city-tag"><i class="fa-solid fa-location-dot" style="color:var(--brand-red);"></i> နေပြည်တော်</div>
       </div>
 
-      <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+      <div class="hero-btn-group">
         <!-- အပေါ်ဘက် ခလုတ် - Messenger သို့ သွားမည် -->
-        <a href="https://m.me/61596849998231" target="_blank" class="btn-contact-item btn-phone">
+        <a href="https://m.me/61596849998231" target="_blank" class="btn-contact-item btn-phone btn-hero-order">
           <i class="fa-brands fa-facebook-messenger"></i> ပါဆယ် အခုပဲအပ်မည်
         </a>
-        <a href="#pricelist" style="border: 1.5px solid var(--brand-red); color: var(--brand-red); padding: 0.6rem 1.3rem; border-radius: 50px; text-decoration: none; font-weight: 700; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); font-size: 0.85rem;">Price List ကြည့်မည်</a>
+        <a href="#pricelist" class="btn-liquid-glass">Price List ကြည့်မည်</a>
       </div>
     </div>
   </section>
@@ -448,7 +492,7 @@
   <!-- Price List & Terms Section -->
   <section class="pricelist-section" id="pricelist">
     <div class="section-title reveal">
-      <h2>မြို့နယ်အလိုက် Price List နှုန်းထားများ</h2>
+      <h2>မြို့နယ်အလိုက် ပို့ဆောင်ခ</h2>
       <p>ပို့ဆောင်ခ နှုန်းထားများနှင့် ဝန်ဆောင်မှုရရှိနိုင်သော မြို့နယ်များ</p>
     </div>
 
